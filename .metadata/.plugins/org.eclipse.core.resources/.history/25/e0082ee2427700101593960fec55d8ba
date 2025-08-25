@@ -1,0 +1,7 @@
+package com.sutherland.library.exceptions;
+
+public class GetByIdAlreadyExist {
+	public GetByIdAlreadyExist(String mesg) {
+		super(mesg);
+	}
+}

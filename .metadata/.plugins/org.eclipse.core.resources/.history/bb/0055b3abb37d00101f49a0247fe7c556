@@ -1,0 +1,38 @@
+package com.sutherland.library.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.sutherland.library.entity.Login;
+import com.sutherland.library.service.UserService;
+
+import io.swagger.v3.oas.annotations.parameters.RequestBody;
+
+@RestController
+@RequestMapping("/user")
+@CrossOrigin(origins = "http://localhost:3000")
+public class UserController {
+	@Autowired
+	private UserService userService;
+	
+	@PostMapping("/add")
+	public ResponseEntity<String> addUser(@RequestBody Login user) {
+		userService.addUser(user);
+		return ResponseEntity.ok("User added successfully");
+	}
+	
+	@PostMapping("/login")
+	public ResponseEntity<?> validateLogin(@RequestBody Login user) {
+		Login validUser = userService.validateLogin(user.getUsername(), user.getPassword());
+		if(validUser != null) {
+			return ResponseEntity.ok(validUser);
+		}else {
+			return ResponseEntity.status(404).body("Invalid credentials");
+		}
+	}
+	
+}

@@ -1,0 +1,22 @@
+package com.sutherland.service;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import core.Employee;
+
+@Service
+public class EmployeeService {
+	static List<Employee> emplist;
+	static {
+		emplist = Array.asList(
+				new Employee(302, "reactjs", 7000),
+		new Employee(101, "sutherland", 5000),
+		new Employee(201, "james gosling", 8000));
+	}
+	
+	public List<Employee> getEmployeeList() {
+		return emplist;
+	}
+}

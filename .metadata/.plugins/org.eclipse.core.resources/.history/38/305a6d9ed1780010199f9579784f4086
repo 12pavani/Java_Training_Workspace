@@ -1,0 +1,5 @@
+package aadharserviceapp.entity;
+
+public class AadharService {
+
+}
